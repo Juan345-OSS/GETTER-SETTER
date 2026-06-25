@@ -2,24 +2,31 @@ import 'vehiculo.dart';
 
 class Moto extends Vehiculo {
   int cilindraje;
-  Moto(this.cilindraje, super.marca, super.modelo, super.anio, super.estado);
+  Moto(this.cilindraje,String marca, String modelo, {int? anio, String? estado})
+      :super(marca, modelo, anio: anio, estado: estado);
 
   @override
   double calcularCostoServicio() {
-    if (setEstado == 'inactivo') {
-      print('Motocicleta no disponible para servicio');
+    if (getEstado() == 'inactivo') {
+      print("Motocicleta $marca no disponible para servicio");
       return 0;
     }
-    double costo = 30000;
-    if (setEstado == 'activo') {
+
+    double costo = 50000;
+    if (getEstado() == 'activo') {
       if (cilindraje > 200) {
-        costo = costo + 25000;
-      } else {
-        costo = costo + 10000;
+        costo += 25.000;
+      }else{
+        costo += 10.000;
       }
-    } else if ((anio ?? 0) > 5) {
-      costo = costo + 10000;
     }
+
+    if (anio! > 5) {
+      costo += 10.000;
+    }
+
     return costo;
   }
+
+
 }

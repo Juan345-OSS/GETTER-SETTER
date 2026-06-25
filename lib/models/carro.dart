@@ -1,40 +1,31 @@
 import 'vehiculo.dart';
 
-class Carro extends Vehiculo{
+class Carro extends Vehiculo {
   int numeroPuertas;
-  Carro(this.numeroPuertas,super.marca, super.modelo, super.anio, super.estado);
-  
-@override
-double calcularCostoServicio() {
-  if (setEstado == 'inactivo') {
-    print("Vehículo no disponible para servicio");
-    return 0;
-  }
 
-  if (setEstado == 'activo') {
+  Carro(this.numeroPuertas, String marca, String modelo, {int? anio, String? estado})
+      : super(marca, modelo, anio: anio, estado: estado);
+
+  @override
+  double calcularCostoServicio() {
+    if (getEstado() == 'inactivo') {
+      print("Vehículo $marca no disponible para servicio");
+      return 0;
+    }
+
     double costo = 50000;
 
-    if (numeroPuertas > 4) {
-      costo += 20000;
-    } else if ((anio ?? 0) > 10) {
-      costo += 15000;
-    } else {
-      costo += 10000;
+    if (getEstado() == 'activo') {
+      if (numeroPuertas >= 4) {
+        costo += 20000;
+      } else if ((anio ?? 0) > 10) {
+        costo += 15000;
+      } else {
+        costo += 10000;
+      }
     }
-
-    return costo; // único return al final, cubre las 3 ramas internas
+    return costo;
   }
 
-  // si no es 'inactivo' ni 'activo' (ej: null, "mantenimiento"...)
-  print("Estado del vehículo desconocido");
-  return 0;
-}
-
-  bool esFamiliar(){
-    if (numeroPuertas > 4) {
-      return true;
-    }else{
-      return false;
-    }
-  }
+  bool esFamiliar() => numeroPuertas > 4;
 }
